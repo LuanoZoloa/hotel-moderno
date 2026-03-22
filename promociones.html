@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Promociones del Hotel Moderno Necochea — Consultá nuestras ofertas y paquetes especiales por WhatsApp."/>
+  <meta name="theme-color" content="#1C3A4A"/>
+  <title>Promociones | Hotel Moderno Necochea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1C3A4A; --navy-light: #264D62; --navy-dark: #152D3A;
+      --gold: #C2965A; --gold-light: #D4AA72;
+      --cream: #F7F4EF; --sand: #EDE8DF; --sand-dark: #D9D1C3;
+      --text: #2A2A2A; --text-soft: #6B6256; --white: #ffffff;
+      --wa-green: #25D366;
+      --radius: 14px; --transition: 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+    nav { background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 68px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.2); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: 0.08em; text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 500 !important; opacity: 1 !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    .page-hero { background: linear-gradient(155deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%); padding: 4rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, rgba(194,150,90,0.18) 0%, transparent 60%); pointer-events: none; }
+    .page-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); pointer-events: none; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; color: var(--white); line-height: 1.12; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; max-width: 480px; margin: 0 auto; line-height: 1.65; }
+
+    main { max-width: 860px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+
+    /* PROMOS PLACEHOLDER */
+    .promos-coming { background: var(--white); border: 1.5px solid var(--sand); border-radius: 20px; padding: 4rem 3rem; text-align: center; margin-bottom: 3rem; }
+    .promo-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--cream); border: 1px solid var(--sand-dark); color: var(--gold); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; }
+    .promo-badge svg { width: 14px; height: 14px; }
+    .promos-coming h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: var(--navy); margin-bottom: 0.8rem; }
+    .promos-coming p { font-size: 0.95rem; color: var(--text-soft); line-height: 1.65; max-width: 420px; margin: 0 auto 2rem; }
+
+    /* PROMO CARDS (benefit list) */
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+    .benefit-card { background: var(--white); border: 1.5px solid var(--sand); border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center; transition: border-color var(--transition), transform 0.15s; }
+    .benefit-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .benefit-icon { width: 52px; height: 52px; margin: 0 auto 1rem; background: var(--cream); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .benefit-icon svg { width: 26px; height: 26px; color: var(--navy); }
+    .benefit-card h3 { font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-bottom: 0.35rem; }
+    .benefit-card p { font-size: 0.82rem; color: var(--text-soft); line-height: 1.55; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all var(--transition); }
+    .btn svg { width: 20px; height: 20px; }
+    .btn-gold { background: var(--gold); color: var(--white); box-shadow: 0 4px 20px rgba(194,150,90,0.4); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-wa { background: var(--wa-green); color: var(--white); box-shadow: 0 4px 18px rgba(37,211,102,0.32); }
+    .btn-wa:hover { background: #1ebe5a; transform: translateY(-1px); }
+    .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .wa-banner { background: var(--navy); border-radius: 16px; padding: 2.5rem; text-align: center; }
+    .wa-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+    .wa-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.55); margin-bottom: 1.8rem; }
+
+    footer { background: var(--navy-dark); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+    .footer-col a { display: block; font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color var(--transition); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom span { color: var(--gold); }
+
+    .float-wa { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 58px; height: 58px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.42); z-index: 200; text-decoration: none; transition: transform 0.2s; animation: wa-pulse 3.5s ease infinite; }
+    .float-wa:hover { transform: scale(1.1); animation: none; }
+    .float-wa svg { width: 28px; height: 28px; }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.42); } 50% { box-shadow: 0 6px 32px rgba(37,211,102,0.65); } }
+
+    @media (max-width: 700px) { .benefits-grid { grid-template-columns: 1fr 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { nav { padding: 0 1.2rem; } .nav-links { display: none; } .benefits-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .promos-coming { padding: 2.5rem 1.5rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+  <ul class="nav-links">
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="informacion.html">Información</a></li>
+    <li><a href="promociones.html" class="active">Promos</a></li>
+    <li><a href="ciudad.html">Ciudad</a></li>
+    <li><a href="ubicacion.html">Ubicación</a></li>
+    <li><a href="fotos.html">Fotos</a></li>
+    <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Hotel Moderno · Necochea</p>
+  <h1>Promociones</h1>
+  <p>Las mejores ofertas de temporada para que tu estadía en Necochea sea inolvidable.</p>
+</div>
+
+<main>
+
+  <div class="promos-coming">
+    <div class="promo-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Ofertas disponibles
+    </div>
+    <h2>Las mejores promos, directo desde el hotel</h2>
+    <p>Consultanos por WhatsApp para conocer las promociones de temporada, paquetes especiales y tarifas reducidas por estadía extendida.</p>
+    <div class="btn-row">
+      <a href="https://wa.me/5492262580730?text=Hola!%20Me%20gustar%C3%ADa%20conocer%20las%20promociones%20disponibles." target="_blank" rel="noopener" class="btn btn-wa">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+        Consultar promos
+      </a>
+      <a href="reservas.html" class="btn btn-gold">Ver disponibilidad</a>
+    </div>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <h3>Precio directo</h3>
+      <p>Sin intermediarios ni comisiones. El mejor precio siempre es con nosotros.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <h3>Estadías extendidas</h3>
+      <p>Consultá tarifas especiales para estadías de más de 5 noches.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h3>Grupos y familias</h3>
+      <p>Paquetes especiales para grupos familiares y grupos numerosos.</p>
+    </div>
+  </div>
+
+  <div class="wa-banner">
+    <h3>¿Querés saber más?</h3>
+    <p>Escribinos y te contamos las promociones vigentes de temporada.</p>
+    <a href="https://wa.me/5492262580730?text=Hola!%20Me%20gustar%C3%ADa%20conocer%20las%20promociones%20disponibles." target="_blank" rel="noopener" class="btn btn-wa">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+        <p>Tu hotel de confianza en Necochea, a pasos del mar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="servicios.html">Servicios</a>
+        <a href="informacion.html">Información</a>
+        <a href="promociones.html">Promos</a>
+        <a href="ciudad.html">Ciudad</a>
+        <a href="ubicacion.html">Ubicación</a>
+        <a href="fotos.html">Fotos</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank">Avda 79 Nº 311, Necochea</a>
+        <a href="https://wa.me/5492262580730" target="_blank">WhatsApp: 2262 580730</a>
+        <a href="tel:+542262522049">Tel: 02262 52-2049</a>
+        <a href="mailto:info@hotel-moderno.com.ar">info@hotel-moderno.com.ar</a>
+        <a href="https://www.instagram.com/hotelmodernonecochea/" target="_blank">@hotelmodernonecochea</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Hotel Moderno</span> · Necochea, Buenos Aires, Argentina</p>
+      <p>Check-in: 14:00 hs · Check-out: 10:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5492262580730" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+</a>
+
+</body>
+</html>

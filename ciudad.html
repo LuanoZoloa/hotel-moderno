@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Necochea — Descubrí la ciudad, sus playas, río Quequén, parapente, cabalgatas y actividades al aire libre."/>
+  <meta name="theme-color" content="#1C3A4A"/>
+  <title>Ciudad de Necochea | Hotel Moderno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1C3A4A; --navy-light: #264D62; --navy-dark: #152D3A;
+      --gold: #C2965A; --gold-light: #D4AA72;
+      --cream: #F7F4EF; --sand: #EDE8DF; --sand-dark: #D9D1C3;
+      --text: #2A2A2A; --text-soft: #6B6256; --white: #ffffff;
+      --wa-green: #25D366;
+      --radius: 14px; --transition: 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+    nav { background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 68px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.2); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: 0.08em; text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 500 !important; opacity: 1 !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* HERO FULL IMG */
+    .city-hero { position: relative; height: 70vh; min-height: 440px; overflow: hidden; }
+    .city-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .city-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(21,45,58,0.85) 0%, rgba(21,45,58,0.3) 60%, transparent 100%); }
+    .city-hero-content { position: absolute; bottom: 3.5rem; left: 0; right: 0; text-align: center; padding: 0 2rem; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.8rem; }
+    .city-hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; color: var(--white); line-height: 1.1; margin-bottom: 0.8rem; }
+    .city-hero-content p { color: rgba(255,255,255,0.75); font-size: 1rem; font-weight: 300; max-width: 520px; margin: 0 auto; line-height: 1.65; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+
+    .intro-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-bottom: 5rem; }
+    .intro-text p { font-size: 0.97rem; color: var(--text-soft); line-height: 1.8; margin-bottom: 1rem; }
+    .section-tag { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.7rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 500; color: var(--navy); line-height: 1.15; margin-bottom: 1.2rem; }
+    .intro-img { border-radius: 16px; overflow: hidden; height: 360px; }
+    .intro-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ACTIVITIES */
+    .activities-title { text-align: center; margin-bottom: 3rem; }
+    .activities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .activity-card { border-radius: 16px; overflow: hidden; position: relative; height: 320px; }
+    .activity-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .activity-card:hover img { transform: scale(1.05); }
+    .activity-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(21,45,58,0.82) 0%, transparent 55%); }
+    .activity-info { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; }
+    .activity-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--white); }
+    .activity-info p { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem; line-height: 1.45; }
+
+    /* ACTIVITY CHIPS */
+    .chips-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 4rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--white); border: 1.5px solid var(--sand); border-radius: 20px; padding: 0.45rem 1rem; font-size: 0.82rem; color: var(--navy); font-weight: 400; }
+    .chip svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all var(--transition); }
+    .btn-gold { background: var(--gold); color: var(--white); box-shadow: 0 4px 20px rgba(194,150,90,0.4); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cta-strip { background: var(--navy); border-radius: 16px; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--white); }
+    .cta-strip p { font-size: 0.88rem; color: rgba(255,255,255,0.55); margin-top: 0.3rem; }
+
+    footer { background: var(--navy-dark); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+    .footer-col a { display: block; font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color var(--transition); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom span { color: var(--gold); }
+
+    .float-wa { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 58px; height: 58px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.42); z-index: 200; text-decoration: none; transition: transform 0.2s; animation: wa-pulse 3.5s ease infinite; }
+    .float-wa:hover { transform: scale(1.1); animation: none; }
+    .float-wa svg { width: 28px; height: 28px; }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.42); } 50% { box-shadow: 0 6px 32px rgba(37,211,102,0.65); } }
+
+    @media (max-width: 800px) { .intro-row { grid-template-columns: 1fr; gap: 2rem; } .activities-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { nav { padding: 0 1.2rem; } .nav-links { display: none; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .cta-strip { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+  <ul class="nav-links">
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="informacion.html">Información</a></li>
+    <li><a href="promociones.html">Promos</a></li>
+    <li><a href="ciudad.html" class="active">Ciudad</a></li>
+    <li><a href="ubicacion.html">Ubicación</a></li>
+    <li><a href="fotos.html">Fotos</a></li>
+    <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<div class="city-hero">
+  <img src="https://www.hotel-moderno.com.ar/imagenes/500/ciudad-04-parapente.jpg" alt="Necochea desde el aire"/>
+  <div class="city-hero-overlay"></div>
+  <div class="city-hero-content">
+    <p class="eyebrow">Buenos Aires · Argentina</p>
+    <h1>Necochea</h1>
+    <p>Donde la naturaleza, el mar y la aventura se encuentran en un mismo lugar.</p>
+  </div>
+</div>
+
+<main>
+  <div class="intro-row">
+    <div class="intro-text">
+      <p class="section-tag">La ciudad</p>
+      <h2 class="section-title">Descubrí la intensidad de la naturaleza</h2>
+      <p>Rodeada de paisajes únicos, Necochea es una de las ciudades costeras más completas de la provincia de Buenos Aires. Sus playas extensas, el río Quequén y los paisajes de médanos la convierten en un destino ideal para familias, aventureros y quienes buscan descanso.</p>
+      <p>La ciudad ofrece una enorme cantidad de actividades al aire libre para todos los gustos: deportes acuáticos, cabalgatas, parapente, caminatas y mucho más. Y al final del día, el Hotel Moderno te espera a solo dos cuadras del mar.</p>
+    </div>
+    <div class="intro-img">
+      <img src="https://www.hotel-moderno.com.ar/imagenes/500/ciudad-02-rio.jpg" alt="Río Quequén"/>
+    </div>
+  </div>
+
+  <div class="activities-title">
+    <p class="section-tag">Qué hacer</p>
+    <h2 class="section-title">Actividades en Necochea</h2>
+  </div>
+
+  <div class="activities-grid">
+    <div class="activity-card">
+      <img src="https://www.hotel-moderno.com.ar/imagenes/500/ciudad-01-caballos.jpg" alt="Cabalgatas en Necochea"/>
+      <div class="activity-overlay"></div>
+      <div class="activity-info">
+        <h3>Cabalgatas</h3>
+        <p>Recorridos a caballo por las dunas y costas de Necochea.</p>
+      </div>
+    </div>
+    <div class="activity-card">
+      <img src="https://www.hotel-moderno.com.ar/imagenes/500/ciudad-03-rio.jpg" alt="Río Quequén"/>
+      <div class="activity-overlay"></div>
+      <div class="activity-info">
+        <h3>Río Quequén</h3>
+        <p>Kayak, pesca y actividades náuticas en el río más caudaloso de la región.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips-row">
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/></svg> Playas de arena blanca</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Peatonal comercial</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg> Gastronomía</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Deportes acuáticos</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg> Parapente</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Turismo familiar</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg> Gastronomía local</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 6c0-1.1.9-2 2-2h3l2 4.5-2.5 1.5a11 11 0 005.5 5.5l1.5-2.5 4.5 2v3a2 2 0 01-2 2A16 16 0 011 6"/></svg> Pesca deportiva</div>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <h3>¿Listo para venir?</h3>
+      <p>El Hotel Moderno te espera a dos cuadras del mar.</p>
+    </div>
+    <a href="reservas.html" class="btn btn-gold">Reservar estadía</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+        <p>Tu hotel de confianza en Necochea, a pasos del mar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="servicios.html">Servicios</a>
+        <a href="informacion.html">Información</a>
+        <a href="promociones.html">Promos</a>
+        <a href="ciudad.html">Ciudad</a>
+        <a href="ubicacion.html">Ubicación</a>
+        <a href="fotos.html">Fotos</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank">Avda 79 Nº 311, Necochea</a>
+        <a href="https://wa.me/5492262580730" target="_blank">WhatsApp: 2262 580730</a>
+        <a href="tel:+542262522049">Tel: 02262 52-2049</a>
+        <a href="mailto:info@hotel-moderno.com.ar">info@hotel-moderno.com.ar</a>
+        <a href="https://www.instagram.com/hotelmodernonecochea/" target="_blank">@hotelmodernonecochea</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Hotel Moderno</span> · Necochea, Buenos Aires, Argentina</p>
+      <p>Check-in: 14:00 hs · Check-out: 10:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5492262580730" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+</a>
+
+</body>
+</html>

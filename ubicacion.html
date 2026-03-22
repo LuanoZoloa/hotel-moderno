@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Ubicación del Hotel Moderno Necochea — Avda 79 Nº 311, a dos cuadras del mar y de la peatonal."/>
+  <meta name="theme-color" content="#1C3A4A"/>
+  <title>Ubicación | Hotel Moderno Necochea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1C3A4A; --navy-light: #264D62; --navy-dark: #152D3A;
+      --gold: #C2965A; --gold-light: #D4AA72;
+      --cream: #F7F4EF; --sand: #EDE8DF; --sand-dark: #D9D1C3;
+      --text: #2A2A2A; --text-soft: #6B6256; --white: #ffffff;
+      --wa-green: #25D366;
+      --radius: 14px; --transition: 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+    nav { background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 68px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.2); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: 0.08em; text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 500 !important; opacity: 1 !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    .page-hero { background: linear-gradient(155deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%); padding: 4rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(194,150,90,0.12) 0%, transparent 60%); pointer-events: none; }
+    .page-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); pointer-events: none; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; color: var(--white); line-height: 1.12; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; max-width: 520px; margin: 0 auto; line-height: 1.65; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+
+    /* LAYOUT */
+    .location-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; margin-bottom: 3rem; }
+
+    /* INFO PANEL */
+    .info-panel { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-block { background: var(--white); border: 1.5px solid var(--sand); border-radius: var(--radius); padding: 1.6rem; transition: border-color var(--transition); }
+    .info-block:hover { border-color: var(--gold); }
+    .info-block-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+    .ib-icon { width: 38px; height: 38px; background: var(--cream); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ib-icon svg { width: 18px; height: 18px; color: var(--navy); }
+    .ib-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-soft); }
+    .ib-value { font-size: 0.95rem; font-weight: 500; color: var(--navy); }
+    .info-block p { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; }
+    .info-block a { font-size: 0.88rem; color: var(--navy); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.7rem; transition: color var(--transition); }
+    .info-block a:hover { color: var(--gold); }
+    .info-block a svg { width: 14px; height: 14px; }
+
+    /* MAP */
+    .map-panel { border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(28,58,74,0.12); }
+    .map-panel iframe { display: block; width: 100%; height: 480px; border: none; }
+
+    /* PHOTO STRIP */
+    .photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+    .strip-item { border-radius: 12px; overflow: hidden; height: 180px; }
+    .strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .strip-item:hover img { transform: scale(1.06); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all var(--transition); }
+    .btn-gold { background: var(--gold); color: var(--white); box-shadow: 0 4px 20px rgba(194,150,90,0.4); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cta-strip { background: var(--navy); border-radius: 16px; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--white); }
+    .cta-strip p { font-size: 0.88rem; color: rgba(255,255,255,0.55); margin-top: 0.3rem; }
+
+    footer { background: var(--navy-dark); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+    .footer-col a { display: block; font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color var(--transition); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom span { color: var(--gold); }
+
+    .float-wa { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 58px; height: 58px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.42); z-index: 200; text-decoration: none; transition: transform 0.2s; animation: wa-pulse 3.5s ease infinite; }
+    .float-wa:hover { transform: scale(1.1); animation: none; }
+    .float-wa svg { width: 28px; height: 28px; }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.42); } 50% { box-shadow: 0 6px 32px rgba(37,211,102,0.65); } }
+
+    @media (max-width: 900px) { .location-layout { grid-template-columns: 1fr; } .photo-strip { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { nav { padding: 0 1.2rem; } .nav-links { display: none; } .photo-strip { grid-template-columns: 1fr 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .cta-strip { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+  <ul class="nav-links">
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="informacion.html">Información</a></li>
+    <li><a href="promociones.html">Promos</a></li>
+    <li><a href="ciudad.html">Ciudad</a></li>
+    <li><a href="ubicacion.html" class="active">Ubicación</a></li>
+    <li><a href="fotos.html">Fotos</a></li>
+    <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Hotel Moderno · Necochea</p>
+  <h1>Ubicación</h1>
+  <p>A tan solo dos cuadras del mar y a pasos de la peatonal 83, en el corazón de Necochea.</p>
+</div>
+
+<main>
+  <div class="location-layout">
+    <div class="info-panel">
+
+      <div class="info-block">
+        <div class="info-block-header">
+          <div class="ib-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="ib-label">Dirección</div>
+            <div class="ib-value">Avda 79 Nº 311</div>
+          </div>
+        </div>
+        <p>Necochea, Buenos Aires, Argentina. A dos cuadras del mar y una de la peatonal comercial.</p>
+        <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank" rel="noopener">
+          Ver en Google Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+
+      <div class="info-block">
+        <div class="info-block-header">
+          <div class="ib-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.1 6.1l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <div class="ib-label">Teléfono</div>
+            <div class="ib-value">02262 52-2049</div>
+          </div>
+        </div>
+        <a href="tel:+542262522049">Llamar al hotel →</a>
+      </div>
+
+      <div class="info-block">
+        <div class="info-block-header">
+          <div class="ib-icon"><svg viewBox="0 0 24 24" fill="#25D366" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg></div>
+          <div>
+            <div class="ib-label">WhatsApp</div>
+            <div class="ib-value">2262 580730</div>
+          </div>
+        </div>
+        <a href="https://wa.me/5492262580730" target="_blank" rel="noopener">Escribirnos por WhatsApp →</a>
+      </div>
+
+      <div class="info-block" style="background: var(--navy); border-color: var(--navy);">
+        <p style="color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 1rem;">A solo dos cuadras encontrás restaurantes, bares y locales comerciales en la peatonal 83.</p>
+        <a href="reservas.html" class="btn btn-gold" style="width: 100%; margin-top: 0;">Reservar estadía</a>
+      </div>
+
+    </div>
+
+    <div class="map-panel">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3170.4!2d-58.7441!3d-38.5555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95eddf9c5f5f5f5f%3A0x0!2sAvda+79+N%C2%BA+311%2C+Necochea!5e0!3m2!1ses!2sar!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Hotel Moderno Necochea">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="photo-strip">
+    <div class="strip-item"><img src="https://www.hotel-moderno.com.ar/imagenes/500/hotel-moderno-necochea.jpg" alt="Hotel Moderno" loading="lazy"/></div>
+    <div class="strip-item"><img src="https://www.hotel-moderno.com.ar/imagenes/500/habitacion-cuadruple-premium-hotel-moderno-necochea.jpg" alt="Habitación" loading="lazy"/></div>
+    <div class="strip-item"><img src="https://www.hotel-moderno.com.ar/imagenes/500/desayuno-hotel-moderno-necochea.jpg" alt="Desayuno" loading="lazy"/></div>
+    <div class="strip-item"><img src="https://www.hotel-moderno.com.ar/imagenes/500/habitacion-premium-hotel-moderno-necochea-.jpg" alt="Habitación Premium" loading="lazy"/></div>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <h3>¿Sabés cómo llegar?</h3>
+      <p>Avda 79 Nº 311, Necochea · A dos cuadras del mar.</p>
+    </div>
+    <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank" rel="noopener" class="btn btn-gold">Ver en Google Maps</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+        <p>Tu hotel de confianza en Necochea, a pasos del mar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="servicios.html">Servicios</a>
+        <a href="informacion.html">Información</a>
+        <a href="promociones.html">Promos</a>
+        <a href="ciudad.html">Ciudad</a>
+        <a href="ubicacion.html">Ubicación</a>
+        <a href="fotos.html">Fotos</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank">Avda 79 Nº 311, Necochea</a>
+        <a href="https://wa.me/5492262580730" target="_blank">WhatsApp: 2262 580730</a>
+        <a href="tel:+542262522049">Tel: 02262 52-2049</a>
+        <a href="mailto:info@hotel-moderno.com.ar">info@hotel-moderno.com.ar</a>
+        <a href="https://www.instagram.com/hotelmodernonecochea/" target="_blank">@hotelmodernonecochea</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Hotel Moderno</span> · Necochea, Buenos Aires, Argentina</p>
+      <p>Check-in: 14:00 hs · Check-out: 10:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5492262580730" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+</a>
+
+</body>
+</html>

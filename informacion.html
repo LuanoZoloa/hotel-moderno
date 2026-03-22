@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Información del Hotel Moderno Necochea — Horarios de check-in, check-out, desayuno, habitaciones y todo lo que necesitás saber."/>
+  <meta name="theme-color" content="#1C3A4A"/>
+  <title>Información | Hotel Moderno Necochea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1C3A4A; --navy-light: #264D62; --navy-dark: #152D3A;
+      --gold: #C2965A; --gold-light: #D4AA72;
+      --cream: #F7F4EF; --sand: #EDE8DF; --sand-dark: #D9D1C3;
+      --text: #2A2A2A; --text-soft: #6B6256; --white: #ffffff;
+      --wa-green: #25D366;
+      --radius: 14px; --transition: 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+    nav { background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 68px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.2); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: 0.08em; text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 8px; font-weight: 500 !important; opacity: 1 !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    .page-hero { background: linear-gradient(155deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%); padding: 4rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(194,150,90,0.12) 0%, transparent 60%); pointer-events: none; }
+    .page-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); pointer-events: none; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; color: var(--white); line-height: 1.12; margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; max-width: 480px; margin: 0 auto; line-height: 1.65; }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+
+    /* HORARIOS */
+    .horarios-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 3rem; }
+    .horario-card { background: var(--navy); border-radius: 16px; padding: 2rem; display: flex; align-items: center; gap: 1.5rem; }
+    .horario-icon { width: 56px; height: 56px; background: rgba(255,255,255,0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .horario-icon svg { width: 28px; height: 28px; color: var(--gold); }
+    .horario-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+    .horario-time { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 500; color: var(--white); line-height: 1; }
+    .horario-sub { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; }
+
+    /* SECTION TITLE */
+    .section-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.6rem; }
+    .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--navy); margin-bottom: 1.8rem; }
+
+    /* INFO GRID */
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+    .info-card { background: var(--white); border: 1.5px solid var(--sand); border-radius: var(--radius); padding: 1.6rem; transition: border-color var(--transition), box-shadow var(--transition); }
+    .info-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(194,150,90,0.12); }
+    .info-card .ic-icon { width: 42px; height: 42px; background: var(--cream); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .info-card .ic-icon svg { width: 20px; height: 20px; color: var(--navy); }
+    .info-card h3 { font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-bottom: 0.3rem; }
+    .info-card p { font-size: 0.83rem; color: var(--text-soft); line-height: 1.55; }
+    .info-card.warning { border-color: #f0e0d0; background: #fdf8f3; }
+    .info-card.warning .ic-icon { background: #faeee4; }
+    .info-card.warning .ic-icon svg { color: #c27a3a; }
+    .info-card.warning h3 { color: #8a4a1a; }
+
+    /* HABITACIONES */
+    .rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+    .room-card { border-radius: 16px; overflow: hidden; background: var(--white); border: 1.5px solid var(--sand); transition: border-color var(--transition), box-shadow var(--transition), transform 0.15s; }
+    .room-card:hover { border-color: var(--gold); box-shadow: 0 6px 30px rgba(194,150,90,0.15); transform: translateY(-3px); }
+    .room-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .room-body { padding: 1.4rem; }
+    .room-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+    .room-body p { font-size: 0.85rem; color: var(--text-soft); line-height: 1.55; }
+    .room-tag { display: inline-block; margin-top: 0.8rem; background: var(--cream); color: var(--gold); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.8rem; border-radius: 20px; border: 1px solid var(--sand-dark); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all var(--transition); }
+    .btn-gold { background: var(--gold); color: var(--white); box-shadow: 0 4px 20px rgba(194,150,90,0.4); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cta-strip { background: var(--navy); border-radius: 16px; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--white); }
+    .cta-strip p { font-size: 0.88rem; color: rgba(255,255,255,0.55); margin-top: 0.3rem; }
+
+    footer { background: var(--navy-dark); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+    .footer-col a { display: block; font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color var(--transition); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom span { color: var(--gold); }
+
+    .float-wa { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 58px; height: 58px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.42); z-index: 200; text-decoration: none; transition: transform 0.2s; animation: wa-pulse 3.5s ease infinite; }
+    .float-wa:hover { transform: scale(1.1); animation: none; }
+    .float-wa svg { width: 28px; height: 28px; }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.42); } 50% { box-shadow: 0 6px 32px rgba(37,211,102,0.65); } }
+
+    @media (max-width: 800px) { .info-grid { grid-template-columns: 1fr 1fr; } .rooms-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { nav { padding: 0 1.2rem; } .nav-links { display: none; } .horarios-row { grid-template-columns: 1fr; } .info-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .cta-strip { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+  <ul class="nav-links">
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="informacion.html" class="active">Información</a></li>
+    <li><a href="promociones.html">Promos</a></li>
+    <li><a href="ciudad.html">Ciudad</a></li>
+    <li><a href="ubicacion.html">Ubicación</a></li>
+    <li><a href="fotos.html">Fotos</a></li>
+    <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Hotel Moderno · Necochea</p>
+  <h1>Información</h1>
+  <p>Todo lo que necesitás saber antes de llegar. Ante cualquier duda, consultanos por WhatsApp.</p>
+</div>
+
+<main>
+
+  <div class="horarios-row">
+    <div class="horario-card">
+      <div class="horario-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M15 3H9a2 2 0 00-2 2v14a2 2 0 002 2h6a2 2 0 002-2V5a2 2 0 00-2-2z"/>
+          <path d="M9 7h6M9 11h6M9 15h4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="horario-label">Check-in</div>
+        <div class="horario-time">14:00 hs</div>
+        <div class="horario-sub">Presentarse con DNI o pasaporte</div>
+      </div>
+    </div>
+    <div class="horario-card">
+      <div class="horario-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="horario-label">Check-out</div>
+        <div class="horario-time">10:00 hs</div>
+        <div class="horario-sub">Dejar la habitación antes de esa hora</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Lo que incluye tu estadía</p>
+  <h2 class="section-h2">Detalles e instalaciones</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <h3>Desayuno Continental</h3>
+      <p>Buffet servido de 7:30 a 10:30 hs todos los días.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <h3>Cochera</h3>
+      <p>Estacionamiento disponible sujeto a disponibilidad. Consultá al reservar.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3>Quincho y Parrilla</h3>
+      <p>Sector al aire libre disponible para los huéspedes. Consultá disponibilidad.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0112 0v2"/></svg></div>
+      <h3>Gimnasio</h3>
+      <p>Equipamiento completo disponible para todos los huéspedes sin costo adicional.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <h3>Caja de Seguridad</h3>
+      <p>Disponible para guardar objetos de valor durante tu estadía.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <h3>Sala de Juegos</h3>
+      <p>Espacio de entretenimiento para disfrutar en familia dentro del hotel.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Heladera / Mini Bar</h3>
+      <p>Incluida en todas las habitaciones para tu comodidad.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg></div>
+      <h3>WiFi Libre</h3>
+      <p>Conexión gratuita en todas las áreas del hotel, sin límite de datos.</p>
+    </div>
+    <div class="info-card warning">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <h3>No se admiten mascotas</h3>
+      <p>Por política del hotel, no está permitido el ingreso de mascotas.</p>
+    </div>
+  </div>
+
+  <p class="section-label">Dónde vas a dormir</p>
+  <h2 class="section-h2">Habitaciones</h2>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <img class="room-img" src="https://www.hotel-moderno.com.ar/imagenes/500/habitacion-standart-i-hotel-moderno-necochea.png" alt="Habitaciones Estándar" loading="lazy"/>
+      <div class="room-body">
+        <h3>Habitaciones Estándar</h3>
+        <p>Cómodas y funcionales, con todo lo necesario para un descanso perfecto. Heladera minibar incluida.</p>
+        <span class="room-tag">Doble · Triple</span>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-img" src="https://www.hotel-moderno.com.ar/imagenes/500/habitacion-premium-i-hotel-moderno-necochea.png" alt="Habitaciones Premium" loading="lazy"/>
+      <div class="room-body">
+        <h3>Habitaciones Premium</h3>
+        <p>Mayor comodidad con aire acondicionado, equipamiento superior y espacios más amplios para tu descanso.</p>
+        <span class="room-tag">Doble · Cuádruple · Con A/C</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <h3>¿Tenés alguna duda?</h3>
+      <p>Consultanos por WhatsApp o reservá directamente.</p>
+    </div>
+    <a href="reservas.html" class="btn btn-gold">Ver disponibilidad</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Hotel <span>Moderno</span></a>
+        <p>Tu hotel de confianza en Necochea, a pasos del mar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="servicios.html">Servicios</a>
+        <a href="informacion.html">Información</a>
+        <a href="promociones.html">Promos</a>
+        <a href="ciudad.html">Ciudad</a>
+        <a href="ubicacion.html">Ubicación</a>
+        <a href="fotos.html">Fotos</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://maps.app.goo.gl/SRq73y8EQyD74AKVA" target="_blank">Avda 79 Nº 311, Necochea</a>
+        <a href="https://wa.me/5492262580730" target="_blank">WhatsApp: 2262 580730</a>
+        <a href="tel:+542262522049">Tel: 02262 52-2049</a>
+        <a href="mailto:info@hotel-moderno.com.ar">info@hotel-moderno.com.ar</a>
+        <a href="https://www.instagram.com/hotelmodernonecochea/" target="_blank">@hotelmodernonecochea</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Hotel Moderno</span> · Necochea, Buenos Aires, Argentina</p>
+      <p>Check-in: 14:00 hs · Check-out: 10:00 hs</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5492262580730" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.118-1.322A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.076-1.126l-.292-.174-3.033.783.803-2.965-.19-.304A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+</a>
+
+</body>
+</html>
